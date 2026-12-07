@@ -22,7 +22,7 @@ Installation needs npm access. Expected summary: 4 orders, 9,125 cents.
 
 ## Connect your phone
 
-1. [Install PingRoom](https://pingroom.io/i), sign in, and create a standard private room you own.
+1. [Install PingRoom](https://pingroom.io/i), sign in, and create a standard private room you own, or pick one where you may send Pings.
 2. Run `npm run connect`. Open the printed link, approve the robot, and grant access to that room.
 3. Run `npm start`. Find the output in `output/summary.json` and the completed card in PingRoom.
 
@@ -85,13 +85,15 @@ persist your job state and inspect `client.live.get(room, jobId)` before continu
 ## Limits and troubleshooting
 
 - Live publishing requires `pingroom:live:write`, a room granted to the robot, and
-  the connected human to own that room. Being a room member alone is insufficient.
+  a connected human who may send a Ping there: the room's owner, or in a standard
+  private room an admin, or any member when the room lets everyone send. Public
+  and personal rooms accept only their owner.
 - Live updates are limited to approximately 6 per minute per stream and 10 new
   streams per minute per producer. Free agent accounts receive 5 new streams per
   day. Creation is the charged step; terminal `done`/`failed` updates bypass those
   rate and quota limits, but still require authorization and a working network.
 - `403 room_not_granted`: grant the robot access to the room under **Connected Agents** in the app.
-  `forbidden`: select a room owned by the connected human.
+  `forbidden`: select a room the connected human owns or may send Pings in.
   `402 free_limit_reached`: wait for the daily limit to reset or use an eligible plan.
   `429`: space out new jobs; the runner already throttles intermediate updates.
 - A stream belongs to the credential that created it. Another robot cannot finish
